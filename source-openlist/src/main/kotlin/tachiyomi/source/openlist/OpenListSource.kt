@@ -244,7 +244,8 @@ class OpenListSource(
                 summary = config.serverUrl.ifBlank { context.stringResource(MR.strings.openlist_server_url_summary) }
                 text = config.serverUrl
                 setOnPreferenceChangeListener { _, value ->
-                    summary = value.toString().ifBlank { context.stringResource(MR.strings.openlist_server_url_summary) }
+                    summary =
+                        value.toString().ifBlank { context.stringResource(MR.strings.openlist_server_url_summary) }
                     cachedClient = null
                     true
                 }

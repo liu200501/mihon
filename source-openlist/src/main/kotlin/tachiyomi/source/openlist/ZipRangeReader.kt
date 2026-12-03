@@ -1,11 +1,11 @@
 package tachiyomi.source.openlist
 
+import kotlinx.coroutines.runBlocking
 import java.io.InputStream
 import java.nio.ByteBuffer
 import java.nio.ByteOrder
 import java.nio.charset.Charset
 import java.util.zip.InflaterInputStream
-import kotlinx.coroutines.runBlocking
 
 /** One image inside a chapter archive. */
 data class ZipEntry(

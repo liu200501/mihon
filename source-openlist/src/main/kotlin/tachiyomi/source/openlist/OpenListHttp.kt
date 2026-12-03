@@ -1,10 +1,10 @@
 package tachiyomi.source.openlist
 
 import java.security.cert.X509Certificate
+import java.util.concurrent.TimeUnit
 import javax.net.ssl.SSLContext
 import javax.net.ssl.X509TrustManager
 import okhttp3.OkHttpClient
-import java.util.concurrent.TimeUnit
 
 /**
  * Builds the client for one server configuration.
