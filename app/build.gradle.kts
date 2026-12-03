@@ -215,6 +215,7 @@ dependencies {
     implementation(projects.coreMetadata)
     implementation(projects.sourceApi)
     implementation(projects.sourceLocal)
+    implementation(projects.sourceOpenlist)
     implementation(projects.data)
     implementation(projects.domain)
     implementation(projects.presentationCore)

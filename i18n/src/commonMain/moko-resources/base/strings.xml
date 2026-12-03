@@ -746,6 +746,19 @@
     <!-- missing prompt after Compose rewrite #7901 -->
     <string name="no_results_found">No results found</string>
     <string name="local_source">Local source</string>
+    <string name="openlist_source_name">OpenList</string>
+    <string name="openlist_not_configured">Set the server address in the source settings</string>
+    <string name="openlist_server_url">Server address</string>
+    <string name="openlist_server_url_summary">Like http://192.168.1.10:5244</string>
+    <string name="openlist_username">Username</string>
+    <string name="openlist_password">Password</string>
+    <string name="openlist_libraries">Library paths</string>
+    <string name="openlist_libraries_summary">One path per line, for the folders to browse. The server root is used when empty.</string>
+    <string name="openlist_allow_bad_cert">Allow self-signed certificate</string>
+    <string name="openlist_allow_bad_cert_summary">Only for a server on your own network with a certificate the device does not trust</string>
+    <string name="openlist_details_description">On OpenList at %1$s</string>
+    <string name="openlist_archive_missing">The archive %1$s is no longer there</string>
+    <string name="openlist_page_missing">The page %1$s is no longer in the chapter</string>
     <string name="other_source">Other</string>
     <string name="last_used_source">Last used</string>
     <string name="pinned_sources">Pinned</string>

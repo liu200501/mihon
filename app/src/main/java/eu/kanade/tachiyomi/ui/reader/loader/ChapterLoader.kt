@@ -20,6 +20,7 @@ import tachiyomi.domain.source.model.StubSource
 import tachiyomi.i18n.MR
 import tachiyomi.source.local.LocalSource
 import tachiyomi.source.local.io.Format
+import tachiyomi.source.openlist.OpenListSource
 
 /**
  * Loader used to retrieve the [PageLoader] for a given chapter.
@@ -108,6 +109,7 @@ class ChapterLoader(
                     is Format.Epub -> EpubPageLoader(format.file.epubReader(context))
                 }
             }
+            source is OpenListSource -> OpenListPageLoader(source, dbChapter)
             source is HttpSource -> HttpPageLoader(chapter, source, chapterCache, appScope, canLoadAhead) {
                 isBeingRead(chapter)
             }
