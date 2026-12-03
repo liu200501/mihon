@@ -8,6 +8,7 @@ on:
     paths:
       - 'source-openlist/**'
       - 'app/src/main/java/eu/kanade/tachiyomi/ui/reader/loader/OpenListPageLoader.kt'
+      - 'app/build.gradle.kts'
       - '.github/workflows/openlist-check.yml'
 
 permissions:
