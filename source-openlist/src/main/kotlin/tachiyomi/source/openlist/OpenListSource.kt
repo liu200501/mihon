@@ -141,8 +141,8 @@ class OpenListSource(
             .filter { it.isDirectory || it.isMangaArchive() }
             .map { entry ->
                 SChapter.create().apply {
-                    // The archive flag lets the reader pick the right loader without another request
-                    url = "${entry.name}${if (entry.isDirectory) "" else ARCHIVE_SUFFIX}"
+                    // The reader is only given the chapter, so its url carries the path the pages are read from
+                    url = "${path.trimEnd('/')}/${entry.name}"
                     name = entry.name.substringBeforeLast('.')
                     date_upload = entry.modified
                     chapter_number = entry.chapterNumber()
@@ -157,15 +157,16 @@ class OpenListSource(
      * so the reader can fetch just that entry.
      */
     override suspend fun getPageList(chapter: SChapter): List<Page> = withContext(Dispatchers.IO) {
-        val (mangaPath, chapterName, isArchive) = chapter.url.splitToChapter()
-        val chapterPath = "$mangaPath/$chapterName"
+        // The chapter url holds the path relative to its manga, and the manga url holds the rest
+        val chapterPath = chapter.url.toServerPath()
+        val isArchive = chapterPath.isArchive()
 
         if (!isArchive) {
             return@withContext client().list(chapterPath)
                 .filter { !it.isDirectory && it.isImage() }
                 .sortedBy { it.name.naturalKey() }
                 .mapIndexed { index, entry ->
-                    Page(index, url = "${chapterPath}/${entry.name}", imageUrl = entry.name)
+                    Page(index, url = "$chapterPath/${entry.name}", imageUrl = entry.name)
                 }
         }
 
@@ -175,7 +176,7 @@ class OpenListSource(
             .sortedBy { it.name.naturalKey() }
             .mapIndexed { index, zipEntry ->
                 // The index is the position, so the reader resolves it against the same sorted list
-                Page(index, url = "$chapterPath${PAGE_SEPARATOR}$index", imageUrl = zipEntry.name)
+                Page(index, url = "$chapterPath$PAGE_SEPARATOR$index", imageUrl = zipEntry.name)
             }
     }
 
@@ -333,11 +334,8 @@ class OpenListSource(
     private fun String.naturalKey(): String = replace(NUMBER_RUN) { it.value.padStart(8, '0') }
 
     /** Splits the chapter url into the manga directory, the chapter name and whether it is an archive. */
-    private fun String.splitToChapter(): Triple<String, String, Boolean> {
-        val isArchive = ARCHIVE_EXTENSIONS.any { endsWith(".$it", ignoreCase = true) }
-        val slash = lastIndexOf('/')
-        return Triple(substring(0, slash), substring(slash + 1), isArchive)
-    }
+    private fun String.isArchive(): Boolean =
+        ARCHIVE_EXTENSIONS.any { endsWith(".$it", ignoreCase = true) }
 
     companion object {
         const val ID = 3_788_632_040_254_217_113L
