@@ -126,9 +126,22 @@ android {
     splits {
         abi {
             isEnable = true
-            isUniversalApk = true
             reset()
-            include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            // A build for one device can name just that ABI with -Pabi=arm64-v8a, which skips the others entirely.
+            // That build also drops the universal APK, since it would only repeat the same libraries.
+            val requestedAbis = project.providers.gradleProperty("abi").orNull
+                ?.split(',')
+                ?.map(String::trim)
+                ?.filter(String::isNotEmpty)
+                .orEmpty()
+
+            isUniversalApk = requestedAbis.isEmpty()
+
+            if (requestedAbis.isEmpty()) {
+                include("armeabi-v7a", "arm64-v8a", "x86", "x86_64")
+            } else {
+                include(requestedAbis)
+            }
         }
     }
 
