@@ -290,7 +290,7 @@ class OpenListSource(
                     summary = value.toString().lineSequence()
                         .map(String::trim)
                         .filter(String::isNotEmpty)
-                        .ifEmpty { listOf("/") }
+                        .ifEmpty { sequenceOf("/") }
                         .joinToString(", ")
                     true
                 }

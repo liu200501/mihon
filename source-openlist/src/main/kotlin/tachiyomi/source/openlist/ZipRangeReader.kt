@@ -16,8 +16,8 @@ data class ZipEntry(
     val uncompressedSize: Long,
     val method: Int,
 ) {
-    val isStored: Boolean get() = method == METHOD_STORED
-    val isDeflated: Boolean get() = method == METHOD_DEFLATE
+    val isStored: Boolean get() = method == ZipRangeReader.METHOD_STORED
+    val isDeflated: Boolean get() = method == ZipRangeReader.METHOD_DEFLATE
 }
 
 /**
@@ -158,7 +158,7 @@ class ZipRangeReader(
         const val METHOD_DEFLATE = 8
 
         private const val TAIL_LIMIT = 128 * 1024L
-        private const val LOCAL_HEADER_MAX = 1024
+        const val LOCAL_HEADER_MAX = 1024L
         private const val CENTRAL_HEADER_SIZE = 46
         private const val END_OF_CENTRAL_DIRECTORY_SIZE = 22
         private const val LOCAL_HEADER_SIGNATURE = 0x04034b50L
@@ -168,9 +168,9 @@ class ZipRangeReader(
         val defaultEntryCharset: Charset = runCatching { Charset.forName("GBK") }
             .getOrElse { Charsets.ISO_8859_1 }
 
-        private fun ByteBuffer.getU16(index: Int): Int = getShort(index).toInt() and 0xFFFF
+        internal fun ByteBuffer.getU16(index: Int): Int = getShort(index).toInt() and 0xFFFF
 
-        private fun ByteBuffer.getU32(index: Int): Long = getInt(index).toLong() and 0xFFFFFFFFL
+        internal fun ByteBuffer.getU32(index: Int): Long = getInt(index).toLong() and 0xFFFFFFFFL
     }
 }
 
