@@ -1,0 +1,43 @@
+name: OpenList check
+
+# A manual entry point for compiling the OpenList source on its own. The fork does not run the upstream
+# Build & Test workflow on push, so this one is dispatchable and does only the checks that matter here.
+on:
+  workflow_dispatch:
+  push:
+    paths:
+      - 'source-openlist/**'
+      - 'app/src/main/java/eu/kanade/tachiyomi/ui/reader/loader/OpenListPageLoader.kt'
+      - '.github/workflows/openlist-check.yml'
+
+permissions:
+  contents: read
+
+jobs:
+  check:
+    name: Compile and test OpenList source
+    runs-on: ubuntu-latest
+    steps:
+      - name: Checkout
+        uses: actions/checkout@v4
+
+      - name: Set up JDK
+        uses: actions/setup-java@v4
+        with:
+          java-version-file: .github/.java-version
+          distribution: temurin
+
+      - name: Set up Gradle
+        uses: gradle/actions/setup-gradle@v4
+
+      - name: Compile OpenList source
+        run: ./gradlew :source-openlist:compileDebugKotlin --stacktrace
+
+      - name: Unit tests
+        run: ./gradlew :source-openlist:testDebugUnitTest --stacktrace
+
+      - name: Formatting
+        run: ./gradlew spotlessCheck --stacktrace
+
+      - name: Build the app
+        run: ./gradlew :app:assembleDebug --stacktrace
